@@ -1,5 +1,8 @@
 package com.fragiorgis.rachaconta.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Conta(
     val valorCentavos: Long,
     val quantidadePessoas: Int,

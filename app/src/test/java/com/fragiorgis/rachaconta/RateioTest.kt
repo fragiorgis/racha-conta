@@ -3,6 +3,7 @@ package com.fragiorgis.rachaconta
 import com.fragiorgis.rachaconta.domain.CalculadoraRateio
 import com.fragiorgis.rachaconta.domain.ValidadorConta
 import com.fragiorgis.rachaconta.model.Conta
+import com.fragiorgis.rachaconta.model.ContaSalva
 import com.fragiorgis.rachaconta.util.FormatoDinheiro
 import org.junit.Assert.*
 import org.junit.Test
@@ -11,7 +12,6 @@ class RateioTest {
     @Test fun exemploDistribuiCentavosSemPerderDinheiro() {
         val r = CalculadoraRateio.dividir(Conta(10000, 3))
         assertEquals(listOf(3333L, 3333L, 3334L), r.parcelas.map { it.valorCentavos })
-        assertTrue(r.parcelas.none { it.pago })
     }
     @Test fun somaEDiferencaPermanecemCorretasNosLimites() {
         for (pessoas in 1..50) for (total in listOf(1L, 2L, 5L, 99L, 10000L, 9999999L)) {
@@ -23,13 +23,12 @@ class RateioTest {
         }
     }
     @Test fun confirmacaoEReversivelEImutavel() {
-        val original = CalculadoraRateio.dividir(Conta(10000, 3))
+        val original = ContaSalva("conta", Conta(10000, 3), 0)
         val marcado = original.marcarPagamento(2, true)
-        assertEquals(0, original.quantidadePagos)
-        assertEquals(1, marcado.quantidadePagos)
-        assertEquals(listOf(false, true, false), marcado.parcelas.map { it.pago })
-        assertEquals(0, marcado.marcarPagamento(2, false).quantidadePagos)
-        assertEquals(original.parcelas.map { it.valorCentavos }, marcado.parcelas.map { it.valorCentavos })
+        assertTrue(original.pessoasPagas.isEmpty())
+        assertEquals(setOf(2), marcado.pessoasPagas)
+        assertEquals(original, marcado.marcarPagamento(2, false))
+        assertEquals(CalculadoraRateio.dividir(original.conta), CalculadoraRateio.dividir(marcado.conta))
     }
     @Test fun pessoaUnicaRecebeTotal() {
         assertEquals(9999999L, CalculadoraRateio.dividir(Conta(9999999, 1)).parcelas.single().valorCentavos)

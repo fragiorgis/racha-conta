@@ -1,5 +1,12 @@
 <resources>
     <string name="app_name">RachaConta</string>
+    <string name="history_title">Histórico</string>
+    <string name="new_account">Nova conta</string>
+    <string name="history_empty">Nenhuma conta salva por aqui.</string>
+    <string name="loading_history">Carregando contas…</string>
+    <string name="read_error">Não foi possível carregar as contas salvas.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="account_missing">Esta conta não está no histórico.</string>
     <string name="divide_title">Dividir conta</string>
     <string name="bill_label">Valor da conta</string>
     <string name="amount_hint">0,00</string>
@@ -7,12 +14,10 @@
     <string name="people_label">Pessoas</string>
     <string name="less_people">Diminuir pessoas</string>
     <string name="more_people">Aumentar pessoas</string>
-    <string name="people_number">%1$d</string>
     <plurals name="people_count"><item quantity="one">%1$d pessoa</item><item quantity="other">%1$d pessoas</item></plurals>
-    <string name="one_person">1 pessoa</string>
     <string name="meeting_label">Nome do encontro (opcional)</string>
     <string name="meeting_hint">Ex.: Pizza de sexta</string>
-    <string name="divide_action">Dividir</string>
+    <string name="divide_action">Dividir e salvar</string>
     <string name="default_meeting">Conta da turma</string>
     <string name="total_label">Total</string>
     <string name="per_person">Por pessoa</string>
@@ -21,8 +26,13 @@
     <string name="pending">Pendente</string>
     <plurals name="paid_progress"><item quantity="one">%1$d de %2$d pago</item><item quantity="other">%1$d de %2$d pagos</item></plurals>
     <string name="edit_action">Editar conta</string>
+    <string name="save_changes">Salvar alterações</string>
+    <string name="edit_payment_notice">Alterar o valor ou a quantidade de pessoas limpa as confirmações de pagamento.</string>
     <string name="back">Voltar</string>
-    <string name="payment_description">Pessoa %1$d, %2$s, confirmar pagamento</string>
     <string name="invalid_amount">Informe um valor entre R$ 0,01 e R$ 99.999,99.</string>
     <string name="invalid_name">Use até 40 caracteres para o nome.</string>
+    <string name="saving_account">Salvando conta…</string>
+    <string name="save_error">Não foi possível salvar a conta. Tente novamente.</string>
+    <string name="saving_payment">Salvando pagamento…</string>
+    <string name="payment_error">Não foi possível salvar o pagamento. Toque na pessoa para tentar novamente.</string>
 </resources>
